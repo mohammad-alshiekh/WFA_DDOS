@@ -21,7 +21,7 @@ export class WafService {
 
   async checkRequest(ip: string, req: any): Promise<{ allowed: boolean; reason?: string }> {
     const method = String(req.method || 'GET').toUpperCase();
-    const route = metricRoute(String(req.path || '/'));
+    const route = metricRoute(String(req.originalUrl || req.path || '/').split('?')[0]);
 
     if (await this.rateLimiter.isWhitelisted(ip)) {
       this.metrics.requestsTotal.inc({ status: 'allowed', method, route });

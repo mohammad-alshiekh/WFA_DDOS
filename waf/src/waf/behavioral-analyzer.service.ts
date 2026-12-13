@@ -45,7 +45,7 @@ export class BehavioralAnalyzerService implements OnModuleDestroy {
     await this.redis.set(timingKey, String(now), 'EX', 300);
 
     const pathKey = `waf:behaviour:paths:${subject}`;
-    await this.redis.lpush(pathKey, String(req.path || '/').slice(0, 160));
+    await this.redis.lpush(pathKey, String(req.originalUrl || req.path || '/').split('?')[0].slice(0, 160));
     await this.redis.ltrim(pathKey, 0, 39);
     await this.redis.expire(pathKey, 300);
     const recent = await this.redis.lrange(pathKey, 0, 19);

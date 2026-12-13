@@ -46,7 +46,7 @@ export default function Dashboard() {
         queryRange('waf_process_resident_memory_bytes{job="waf"} / 1024 / 1024', minutes),
         queryRange('(rate(waf_process_cpu_user_seconds_total{job="waf"}[1m]) + rate(waf_process_cpu_system_seconds_total{job="waf"}[1m])) * 100', minutes),
       ]);
-      const timestamps = [...new Set(waf.map((row) => Number(row[0])))].sort((a, b) => a - b);
+      const timestamps = Array.from(new Set(waf.map((row) => Number(row[0])))).sort((a, b) => a - b);
       const next = timestamps.map((timestamp) => ({
         time: new Date(timestamp * 1000).toLocaleTimeString([], { hour: '2-digit', minute: '2-digit', second: '2-digit' }),
         wafRps: valueAt(waf, timestamp), blockedRps: valueAt(blocked, timestamp), targetRps: valueAt(target, timestamp),

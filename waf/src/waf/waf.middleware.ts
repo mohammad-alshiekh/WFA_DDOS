@@ -17,7 +17,8 @@ export class WafMiddleware implements NestMiddleware {
 
   async use(req: Request, res: Response, next: NextFunction): Promise<void> {
     // These routes belong to the WAF service itself and must not be proxied.
-    if (req.path === '/health' || req.path.startsWith('/metrics') || req.path.startsWith('/admin')) {
+    const requestPath = String(req.originalUrl || '/').split('?')[0];
+    if (requestPath === '/health' || requestPath.startsWith('/metrics') || requestPath.startsWith('/admin')) {
       next();
       return;
     }
